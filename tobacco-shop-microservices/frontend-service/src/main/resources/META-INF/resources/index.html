@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин тютюнових виробів</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .user-info strong {
+            color: #667eea;
+        }
+        nav {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        nav a {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        .logout-btn {
+            padding: 10px 25px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .logout-btn:hover {
+            background: #c82333;
+        }
+        .welcome {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .welcome h2 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .welcome p {
+            color: #666;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .feature {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .feature h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .feature p {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚬 Tobacco Shop</h1>
+        <p>Магазин тютюнових виробів</p>
+    </header>
+
+    <div class="user-info">
+        <div>
+            <strong>Користувач:</strong> {userName}
+            <br>
+            <strong>Email:</strong> {userEmail}
+        </div>
+        <a href="/logout" class="logout-btn">Вийти</a>
+    </div>
+
+    <nav>
+        <a href="/products">📦 Каталог товарів</a>
+        <a href="/orders">📋 Мої замовлення</a>
+        <a href="/create-order">🛒 Створити замовлення</a>
+    </nav>
+
+    <div class="welcome">
+        <h2>Ласкаво просимо!</h2>
+        <p>Вітаємо вас у нашому магазині тютюнових виробів. Використовуйте меню вище для навігації.</p>
+
+        <div class="features">
+            <div class="feature">
+                <h3>Широкий асортимент</h3>
+                <p>Сигарети, сигари, тютюн для трубок та аксесуари</p>
+            </div>
+            <div class="feature">
+                <h3>Перевірка віку</h3>
+                <p>Автоматична перевірка вікових обмежень</p>
+            </div>
+            <div class="feature">
+                <h3>Безпечні покупки</h3>
+                <p>Захищена авторизація через Keycloak</p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої замовлення</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        .order-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        .order-card:hover {
+            box-shadow: 0 5px 20px rgba(102,126,234,0.2);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .order-id {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+        .order-status {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+        }
+        .status-CONFIRMED {
+            background: #28a745;
+        }
+        .status-CONFIRMED_GRPC {
+            background: #17a2b8;
+        }
+        .status-CANCELLED {
+            background: #dc3545;
+        }
+        .status-PENDING {
+            background: #ffc107;
+        }
+        .order-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .detail-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        .detail-value {
+            color: #333;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .order-items {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .order-items h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .item-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .item-quantity {
+            color: #666;
+        }
+        .item-price {
+            color: #667eea;
+            font-weight: bold;
+        }
+        .order-total {
+            text-align: right;
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+        .no-orders {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        .no-orders h2 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back-btn">← Назад</a>
+
+    <header>
+        <h1>📋 Мої замовлення</h1>
+    </header>
+
+    {#if orders.isEmpty()}
+        <div class="no-orders">
+            <h2>У вас ще немає замовлень</h2>
+            <p>Створіть своє перше замовлення!</p>
+            <a href="/create-order" style="display: inline-block; margin-top: 20px; padding: 15px 30px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                Створити замовлення
+            </a>
+        </div>
+    {#else}
+        {#for order in orders}
+            <div class="order-card">
+                <div class="order-header">
+                    <div class="order-id">Замовлення #{order.id}</div>
+                    <div class="order-status status-{order.status}">{order.status}</div>
+                </div>
+
+                <div class="order-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Замовник:</div>
+                        <div class="detail-value">{order.customerName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Вік:</div>
+                        <div class="detail-value">{order.customerAge} років</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Дата створення:</div>
+                        <div class="detail-value">{order.createdAt}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Загальна сума:</div>
+                        <div class="detail-value">{order.totalPrice} грн</div>
+                    </div>
+                </div>
+
+                <div class="order-items">
+                    <h3>Товари:</h3>
+                    {#for item in order.items}
+                        <div class="item">
+                            <div>
+                                <div class="item-name">{item.productName}</div>
+                                <div class="item-quantity">Кількість: {item.quantity}</div>
+                            </div>
+                            <div class="item-price">{item.price} грн × {item.quantity}</div>
+                        </div>
+                    {/for}
+                </div>
+
+                <div class="order-total">
+                    Разом: {order.totalPrice} грн
+                </div>
+            </div>
+        {/for}
+    {/if}
+</div>
+</body>
+</html>

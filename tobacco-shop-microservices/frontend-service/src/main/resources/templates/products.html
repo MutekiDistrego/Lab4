@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товарів</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .product-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            background: white;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.3);
+            border-color: #667eea;
+        }
+        .product-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+        }
+        .product-name {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .product-brand {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .product-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+        .product-price {
+            font-size: 1.8em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .product-age {
+            color: #dc3545;
+            font-weight: bold;
+            padding: 8px;
+            background: #ffe5e5;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .no-restriction {
+            color: #28a745;
+            background: #e5f8e5;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back-btn">← Назад</a>
+
+    <header>
+        <h1>📦 Каталог товарів</h1>
+    </header>
+
+    <div class="products-grid">
+        {#for product in products}
+            <div class="product-card">
+                <span class="product-type">{product.type}</span>
+                <div class="product-name">{product.name}</div>
+                <div class="product-brand">Бренд: {product.brand}</div>
+                <div class="product-description">{product.description}</div>
+                <div class="product-price">{product.price} грн</div>
+                {#if product.ageRestriction > 0}
+                    <div class="product-age">🔞 Вік: {product.ageRestriction}+</div>
+                {#else}
+                    <div class="product-age no-restriction">✓ Без обмежень</div>
+                {/if}
+            </div>
+        {/for}
+    </div>
+</div>
+</body>
+</html>

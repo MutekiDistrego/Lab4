@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Створити замовлення</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        input, select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .product-selection {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        .product-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .product-item select {
+            flex: 2;
+        }
+        .product-item input {
+            flex: 1;
+            max-width: 100px;
+        }
+        .add-product-btn {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .add-product-btn:hover {
+            background: #218838;
+        }
+        .submit-btn {
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        .error {
+            background: #ffe5e5;
+            color: #dc3545;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc3545;
+        }
+        .success {
+            background: #e5f8e5;
+            color: #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back-btn">← Назад</a>
+
+    <header>
+        <h1>🛒 Створити замовлення</h1>
+    </header>
+
+    {#if error}
+        <div class="error">❌ {error}</div>
+    {/if}
+
+    <form action="/create-order" method="POST">
+        <div class="form-group">
+            <label for="customerName">Ім'я замовника:</label>
+            <input type="text" id="customerName" name="customerName" required
+                   placeholder="Введіть ваше ім'я">
+        </div>
+
+        <div class="form-group">
+            <label for="customerAge">Вік:</label>
+            <input type="number" id="customerAge" name="customerAge" required
+                   min="1" max="120" placeholder="Введіть ваш вік">
+        </div>
+
+        <div class="form-group">
+            <label>Оберіть товари:</label>
+            <div class="product-selection" id="productsContainer">
+                <div class="product-item">
+                    <select name="productId[]" required>
+                        <option value="">-- Оберіть товар --</option>
+                        {#for product in products}
+                            <option value="{product.id}">
+                                {product.name} - {product.price} грн
+                            </option>
+                        {/for}
+                    </select>
+                    <input type="number" name="quantity[]" required
+                           min="1" value="1" placeholder="К-сть">
+                </div>
+            </div>
+            <button type="button" class="add-product-btn" onclick="addProduct()">
+                + Додати ще товар
+            </button>
+        </div>
+
+        <button type="submit" class="submit-btn">✓ Створити замовлення</button>
+    </form>
+</div>
+
+<script>
+    function addProduct() {
+        const container = document.getElementById('productsContainer');
+        const newItem = container.querySelector('.product-item').cloneNode(true);
+        newItem.querySelector('select').value = '';
+        newItem.querySelector('input').value = '1';
+        container.appendChild(newItem);
+    }
+</script>
+</body>
+</html>
